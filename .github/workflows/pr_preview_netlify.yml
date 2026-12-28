@@ -42,7 +42,8 @@ jobs:
         run: tar -xf artifact.tar.zst
 
       - name: "Restore preserved ENV"
-        run: cat pr.env >> "${GITHUB_ENV}"
+        # pr.env comes from the pull request build: only the expected variables are taken
+        run: grep -E '^(NETLIFY_SITE_PREFIX|PR_TITLE|PR_NUMBER|PR_HEADSHA|BUILD_DIR)=' pr.env >> "${GITHUB_ENV}"
 
       # ==================== #
       # Deploy preview build #
